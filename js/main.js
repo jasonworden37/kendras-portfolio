@@ -51,12 +51,20 @@ function initWork() {
   const projects = window.PROJECTS || [];
 
   const cover = (p, cls) => p.image
-    ? `<img class="${cls}" src="${p.image}" alt="${p.title}">`
-    : `<div class="${cls} ${p.cover}">${p.coverText || p.client}</div>`;
+    ? `<img class="${cls}" src="${p.image}" alt="${p.brand}" loading="lazy">`
+    : `<div class="${cls} ${p.cover}">${p.brand}</div>`;
+
+  const mediaItem = m => m.type === "video"
+    ? `<figure class="media-item${m.vertical ? " vertical" : ""}">
+         <video controls playsinline preload="none" poster="${m.poster}" src="${m.src}"></video>
+         ${m.caption ? `<figcaption>${m.caption}</figcaption>` : ""}
+       </figure>`
+    : `<figure class="media-item"><img src="${m.src}" alt="${m.alt || ""}" loading="lazy"></figure>`;
 
   grid.innerHTML = projects.map((p, i) => `
-    <article class="project reveal" data-index="${i}" tabindex="0" role="button" aria-label="Open case study: ${p.title}">
+    <article class="project reveal" data-index="${i}" tabindex="0" role="button" aria-label="Open case study: ${p.brand}, ${p.title}">
       <div class="project-media">${cover(p, "project-cover")}</div>
+      <span class="project-brand">${p.brand}</span>
       <h3>${p.title}</h3>
       <p>${p.summary}</p>
     </article>
@@ -70,16 +78,20 @@ function initWork() {
   const open = i => {
     const p = projects[i];
     content.innerHTML = `
-      ${cover(p, "modal-hero")}
+      <div class="modal-hero ${p.cover}">${p.brand}</div>
       <div class="modal-body">
-        <span class="eyebrow">${p.client} · ${p.year}</span>
+        <span class="eyebrow">${p.brand}</span>
         <h2>${p.title}</h2>
-        <h4>The Challenge</h4>
-        <p>${p.challenge}</p>
-        <h4>The Strategy</h4>
-        <p>${p.strategy}</p>
-        <h4>The Result</h4>
-        <p>${p.result}</p>
+        ${p.media ? `<div class="media-gallery">${p.media.map(mediaItem).join("")}</div>` : ""}
+        ${p.sections.map(s => `
+          <h4>${s.label}</h4>
+          <p>${s.text}</p>
+          ${s.note ? `<p class="note">${s.note}</p>` : ""}
+        `).join("")}
+        ${p.results ? `
+          <h4>${p.resultsLabel || "The Results"}</h4>
+          <ul class="results">${p.results.map(r => `<li>${r}</li>`).join("")}</ul>
+        ` : ""}
       </div>`;
     lastFocus = document.activeElement;
     modal.classList.add("open");
@@ -91,6 +103,7 @@ function initWork() {
 
   const close = () => {
     if (!modal.classList.contains("open")) return;
+    content.querySelectorAll("video").forEach(v => v.pause());
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("no-scroll");
