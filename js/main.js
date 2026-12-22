@@ -54,12 +54,20 @@ function initWork() {
     ? `<img class="${cls}" src="${p.image}" alt="${p.brand}" loading="lazy">`
     : `<div class="${cls} ${p.cover}">${p.brand}</div>`;
 
-  const mediaItem = m => m.type === "video"
+  const mediaItem = m => m.type === "grid"
+    ? `<figure class="media-item">
+         <div class="media-grid">${m.images.map(i => `<a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" alt="${i.alt || ""}" loading="lazy"></a>`).join("")}</div>
+         ${m.caption ? `<figcaption>${m.caption}</figcaption>` : ""}
+       </figure>`
+    : m.type === "video"
     ? `<figure class="media-item${m.vertical ? " vertical" : ""}">
          <video controls playsinline preload="none" poster="${m.poster}" src="${m.src}"></video>
          ${m.caption ? `<figcaption>${m.caption}</figcaption>` : ""}
        </figure>`
-    : `<figure class="media-item"><img src="${m.src}" alt="${m.alt || ""}" loading="lazy"></figure>`;
+    : `<figure class="media-item">
+         <a href="${m.src}" target="_blank" rel="noopener"><img src="${m.src}" alt="${m.alt || ""}" loading="lazy"></a>
+         ${m.caption ? `<figcaption>${m.caption}</figcaption>` : ""}
+       </figure>`;
 
   grid.innerHTML = projects.map((p, i) => `
     <article class="project reveal" data-index="${i}" tabindex="0" role="button" aria-label="Open case study: ${p.brand}, ${p.title}">

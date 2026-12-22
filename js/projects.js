@@ -11,8 +11,9 @@
 //           { label, text, note } — note is optional supporting detail
 // results:  optional list of results, shown as bullets
 // media:    optional campaign work shown in the panel:
-//           { type: "image", src, alt } or
-//           { type: "video", src, poster, caption, vertical: true for 9:16 }
+//           { type: "image", src, alt, caption } or
+//           { type: "video", src, poster, caption, vertical: true for 9:16 } or
+//           { type: "grid", caption, images: [{ src, alt }, ...] } for a set of 9:16 stills
 // ============================================
 
 window.PROJECTS = [
@@ -64,7 +65,9 @@ window.PROJECTS = [
     cover: "c3",
     image: "media/sparkling-ice-the-tour.jpg",
     media: [
-      { type: "video", src: "media/sparkling-ice-the-tour.mp4", poster: "media/sparkling-ice-the-tour.jpg", caption: "“The Tour” :30" }
+      { type: "video", src: "media/sparkling-ice-the-tour.mp4", poster: "media/sparkling-ice-the-tour.jpg", caption: "“The Tour” :30" },
+      { type: "image", src: "images/sparkling-ice-campaign.jpg", alt: "Anything But Subtle campaign creative: TV, social and print ads including “Anti-Boring Anti-Oxidants” and “Break Up With Basic”", caption: "Campaign creative" },
+      { type: "image", src: "images/sparkling-ice-moments.jpg", alt: "Cultural moments, partnerships and retail: Oscars, Starburst, Coachella Sparkling Sessions, “Flavor? Totes.” tote bag and in-store displays", caption: "Cultural moments, partnerships & retail" }
     ],
     sections: [
       { label: "The Charge", text: "Bring Sparkling Ice back into cultural relevance and raise up a new generation of brand loyalists." },
@@ -108,7 +111,15 @@ window.PROJECTS = [
     cover: "c5",
     image: "media/black-box-once-upon-a-wine.jpg",
     media: [
-      { type: "video", src: "media/black-box-once-upon-a-wine.mp4", poster: "media/black-box-once-upon-a-wine.jpg", caption: "“Once Upon a Wine” :30" }
+      { type: "video", src: "media/black-box-once-upon-a-wine.mp4", poster: "media/black-box-once-upon-a-wine.jpg", caption: "“Once Upon a Wine” :30" },
+      { type: "image", src: "images/black-box-nhl.jpg", alt: "Black Box, the official wine partner of the NHL: The boxed wine for bottle people." },
+      { type: "grid", caption: "Social stills", images: [
+        { src: "images/black-box-cabernet.jpg", alt: "Freshly uncorked. With a twist. Black Box Cabernet Sauvignon" },
+        { src: "images/black-box-pinot-noir.jpg", alt: "Threeish glasses. Without the glass. Black Box Pinot Noir" },
+        { src: "images/black-box-rose.jpg", alt: "Cabana quality. Cannonball ready. Black Box Rosé" },
+        { src: "images/black-box-chardonnay.jpg", alt: "We’re proud of our medals. But prouder of our taste. Black Box Chardonnay" },
+        { src: "images/black-box-pinot-grigio.jpg", alt: "Awards aren’t everything. Or are they? Black Box Pinot Grigio" }
+      ] }
     ],
     sections: [
       { label: "The Charge", text: "Increase household penetration by expanding Black Box’s audience beyond premium box buyers to bottle buyers." },

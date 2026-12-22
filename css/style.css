@@ -431,6 +431,20 @@ img.project-cover { padding: 0; }
   background: var(--ink);
 }
 .media-item video { aspect-ratio: 16 / 9; }
+.media-item a { display: block; cursor: zoom-in; }
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+}
+.media-grid img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 10px;
+}
+@media (max-width: 720px) {
+  .media-grid { grid-template-columns: repeat(2, 1fr); }
+}
 .media-item.vertical video { aspect-ratio: 9 / 16; max-width: 320px; margin-inline: auto; }
 .media-item figcaption {
   margin-top: .5rem;
