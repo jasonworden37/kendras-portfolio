@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Kendra Worden</title>
+  <meta name="description" content="Selected brand strategy case studies by Kendra Worden.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">Kendra Worden<span>.</span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <span class="eyebrow reveal">Selected Work</span>
+        <h1 class="reveal reveal-d1">Ideas built on <em>insight.</em></h1>
+        <p class="lead reveal reveal-d2">A selection of strategy work: the problems, the insights that cracked them, and what happened next. Click any project to read the case study.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="container">
+        <div class="filters reveal">
+          <button class="filter active" data-filter="all">All Work</button>
+          <button class="filter" data-filter="positioning">Positioning</button>
+          <button class="filter" data-filter="launch">Launch</button>
+          <button class="filter" data-filter="campaign">Campaign</button>
+          <button class="filter" data-filter="research">Research</button>
+        </div>
+
+        <!-- Projects are rendered from js/projects.js -->
+        <div class="work-grid"></div>
+      </div>
+    </section>
+
+    <section class="cta dark">
+      <div class="container reveal">
+        <span class="eyebrow">Want the full story?</span>
+        <h2>Let's talk through the <em>thinking.</em></h2>
+        <a href="resume.html" class="btn btn-primary" style="background:var(--cream);color:var(--ink);border-color:var(--cream)">View resume <span class="arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Case study modal -->
+  <div class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year></span> Kendra Worden</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/kendra-worden-54a4b123a/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:kenaby8@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
