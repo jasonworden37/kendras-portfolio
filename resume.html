@@ -2,21 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Resume — Kendra Worden</title>
   <meta name="description" content="Resume of Kendra Worden, brand strategist.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
   <header class="site-header">
     <nav class="nav container">
       <a href="index.html" class="logo">Kendra Worden<span>.</span></a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-      <ul class="nav-links">
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
         <li><a href="index.html">About</a></li>
         <li><a href="work.html">Work</a></li>
         <li><a href="resume.html">Resume</a></li>
@@ -29,132 +30,71 @@
       <div class="container">
         <span class="eyebrow reveal">Resume</span>
         <h1 class="reveal reveal-d1">Kendra <em>Worden</em></h1>
-        <p class="lead reveal reveal-d2">Strategy Director at Red Tettemer O’Connell + Partners (Philadelphia), working remotely from Greater Boston, helping brands find sharper insights, clearer positioning and work that connects.</p>
+        <p class="lead reveal reveal-d2">Strategy Director at Red Tettemer O’Connell + Partners.</p>
         <div class="resume-actions reveal reveal-d3">
           <button class="btn btn-primary" onclick="window.print()">Download PDF <span class="arrow">↓</span></button>
-          <a href="https://www.linkedin.com/in/kendra-worden-54a4b123a/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn profile</a>
+          <a href="https://www.linkedin.com/in/kendra-worden-54a4b123a/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
         </div>
       </div>
     </header>
 
     <section>
-      <div class="container resume-grid">
+      <div class="container resume-main">
 
-        <!-- SIDEBAR -->
-        <aside class="resume-side reveal">
-          <h4>Contact</h4>
-          <ul>
-            <li>Greater Boston · Remote</li>
-            <li><a href="mailto:kenaby8@gmail.com">kenaby8@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/kendra-worden-54a4b123a/" target="_blank" rel="noopener">linkedin.com/in/kendra-worden</a></li>
-          </ul>
+        <div class="resume-section reveal">
+          <h2>Experience</h2>
 
-          <h4>Strategy</h4>
-          <ul>
-            <li>Brand Positioning</li>
-            <li>Consumer &amp; Cultural Insights</li>
-            <li>Creative Briefing</li>
-            <li>Audience Segmentation</li>
-            <li>Campaign &amp; Comms Planning</li>
-            <li>New Business Pitching</li>
-          </ul>
-
-          <h4>Tools</h4>
-          <ul>
-            <li>Adobe Illustrator · InDesign</li>
-            <li>Adobe Photoshop · XD</li>
-            <li>Microsoft Excel</li>
-            <li>The Trade Desk</li>
-          </ul>
-
-          <h4>Certifications</h4>
-          <ul>
-            <li>The Trade Desk Edge Academy: Marketing Foundations</li>
-            <li>Microsoft Office Specialist: Excel Associate (Office 2019)</li>
-          </ul>
-
-          <h4>Education</h4>
-          <ul>
-            <li><strong>S.I. Newhouse School of Public Communications, Syracuse University</strong></li>
-            <li>M.A., Advertising · 2023</li>
-            <li style="margin-top:.8rem"><strong>University of Valley Forge</strong></li>
-            <li>B.A., English Language &amp; Literature · 2021</li>
-          </ul>
-        </aside>
-
-        <!-- MAIN -->
-        <div>
-          <div class="resume-section reveal">
-            <h2>Experience</h2>
-
-            <div class="job">
-              <div class="job-date">May 2023 — Present</div>
-              <div>
-                <h3>Red Tettemer O’Connell + Partners</h3>
-                <div class="job-company">Philadelphia, PA (Remote) <span>· 3 yrs 8 mos, promoted four times</span></div>
-                <ul>
-                  <li><strong>Strategy Director</strong>: Aug 2026 to present</li>
-                  <li><strong>Senior Strategist</strong>: Sep 2025 to Aug 2026</li>
-                  <li><strong>Strategist</strong>: Sep 2024 to Sep 2025</li>
-                  <li><strong>Associate Strategist</strong>: Aug 2023 to Sep 2024</li>
-                  <li><strong>Strategy Intern</strong>: May 2023 to Aug 2023</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="job">
-              <div class="job-date">Aug 2022 — May 2023</div>
-              <div>
-                <h3>Graduate Teaching Assistant</h3>
-                <div class="job-company">S.I. Newhouse School, Syracuse University <span>· Syracuse, NY</span></div>
-                <ul>
-                  <li>Teaching assistant for Introduction to Graphic Design, supporting students in Adobe Illustrator, InDesign, Photoshop and XD.</li>
-                  <li>Also served as Creative Advertising Teaching Project Assistant (Sep 2022 to May 2023).</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="job">
-              <div class="job-date">Jan 2022 — May 2022</div>
-              <div>
-                <h3>Marketing Intern</h3>
-                <div class="job-company">Portsmouth Christian Academy</div>
-              </div>
-            </div>
-
-            <div class="job">
-              <div class="job-date">Aug 2020 — Oct 2020</div>
-              <div>
-                <h3>Graphic Design Intern</h3>
-                <div class="job-company">Mitchell’s Interiors</div>
-              </div>
-            </div>
-
-            <div class="job">
-              <div class="job-date">Aug 2019 — Dec 2021</div>
-              <div>
-                <h3>Writing Center Tutor</h3>
-                <div class="job-company">University of Valley Forge <span>· Phoenixville, PA</span></div>
-              </div>
+          <div class="job">
+            <div class="job-date">2023 — Present</div>
+            <div>
+              <h3>Red Tettemer O’Connell + Partners</h3>
+              <div class="job-company">Philadelphia, PA <span>· Remote</span></div>
+              <ul class="titles">
+                <li><strong>Strategy Director</strong><span>2026 – Present</span></li>
+                <li><strong>Senior Strategist</strong><span>2025 – 2026</span></li>
+                <li><strong>Strategist</strong><span>2024 – 2025</span></li>
+                <li><strong>Associate Strategist</strong><span>2023 – 2024</span></li>
+                <li><strong>Strategy Intern</strong><span>2023</span></li>
+              </ul>
             </div>
           </div>
 
-          <div class="resume-section reveal">
-            <h2>Education</h2>
-            <div class="job">
-              <div class="job-date">2022 — 2023</div>
-              <div>
-                <h3>Master of Arts, Advertising</h3>
-                <div class="job-company">S.I. Newhouse School of Public Communications <span>· Syracuse University</span></div>
-              </div>
+          <div class="job">
+            <div class="job-date">2022 — 2023</div>
+            <div>
+              <h3>Graduate Teaching Assistant</h3>
+              <div class="job-company">S.I. Newhouse School, Syracuse University</div>
             </div>
-            <div class="job">
-              <div class="job-date">2018 — 2021</div>
-              <div>
-                <h3>Bachelor of Arts, English Language &amp; Literature</h3>
-                <div class="job-company">University of Valley Forge</div>
-              </div>
+          </div>
+        </div>
+
+        <div class="resume-section reveal">
+          <h2>Education</h2>
+          <div class="job">
+            <div class="job-date">2023</div>
+            <div>
+              <h3>M.A., Advertising</h3>
+              <div class="job-company">S.I. Newhouse School, Syracuse University</div>
             </div>
+          </div>
+          <div class="job">
+            <div class="job-date">2021</div>
+            <div>
+              <h3>B.A., English Language &amp; Literature</h3>
+              <div class="job-company">University of Valley Forge</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-section reveal">
+          <h2>Certifications</h2>
+          <div class="job">
+            <div class="job-date">The Trade Desk</div>
+            <div><h3>Edge Academy: Marketing Foundations</h3></div>
+          </div>
+          <div class="job">
+            <div class="job-date">Microsoft</div>
+            <div><h3>Office Specialist: Excel Associate</h3></div>
           </div>
         </div>
 
@@ -167,7 +107,7 @@
       <span>© <span data-year></span> Kendra Worden</span>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/kendra-worden-54a4b123a/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:hello@example.com">Email</a>
+        <a href="mailto:kenaby8@gmail.com">Email</a>
       </div>
     </div>
   </footer>
