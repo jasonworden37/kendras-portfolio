@@ -282,14 +282,14 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem 2rem;
+  gap: 1.5rem;
 }
 .project { cursor: pointer; outline-offset: 6px; }
 .project-media {
+  position: relative;
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   overflow: hidden;
-  margin-bottom: 1.1rem;
 }
 .project-cover {
   width: 100%; height: 100%;
@@ -305,20 +305,51 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
   transition: transform .7s var(--ease);
 }
 img.project-cover { padding: 0; }
-@media (hover: hover) {
-  .project:hover .project-cover { transform: scale(1.04); }
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(29, 27, 25, .72);
+  color: var(--cream);
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+  pointer-events: none;
 }
-.project-brand {
-  display: block;
-  font-size: .75rem;
+.overlay-title {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.15;
+  transform: translateY(8px);
+  transition: transform .45s var(--ease);
+}
+.overlay-cta {
+  font-size: .8rem;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: .3rem;
+  color: #f0b096;
 }
-.project h3 { margin: 0; }
-.project p { margin: .35rem 0 0; color: var(--ink-soft); font-size: .95rem; }
+.project:focus-visible .project-overlay { opacity: 1; }
+.project:focus-visible .overlay-title { transform: none; }
+
+/* Touch screens can't hover, so always show the brand name there */
+@media (hover: none) {
+  .project-overlay { opacity: 1; background: rgba(29, 27, 25, .38); }
+  .overlay-title { transform: none; }
+}
+
+@media (hover: hover) {
+  .project:hover .project-cover { transform: scale(1.04); }
+  .project:hover .project-overlay { opacity: 1; }
+  .project:hover .overlay-title { transform: none; }
+}
 
 /* Cover colors */
 .c1 { background: linear-gradient(135deg, #b3475a, #e39a8f); }  /* Arrae */
@@ -525,7 +556,7 @@ body.no-scroll { overflow: hidden; }
   .portrait { max-width: 240px; }
   .hero-actions .btn { flex: 1 1 auto; padding-inline: 1.2rem; }
 
-  .work-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .work-grid { grid-template-columns: 1fr; gap: 1.25rem; }
 
   .job { grid-template-columns: 1fr; gap: .3rem; padding: 1.3rem 0; }
   .job-date { padding-top: 0; }

@@ -71,10 +71,13 @@ function initWork() {
 
   grid.innerHTML = projects.map((p, i) => `
     <article class="project reveal" data-index="${i}" tabindex="0" role="button" aria-label="Open case study: ${p.brand}, ${p.title}">
-      <div class="project-media">${cover(p, "project-cover")}</div>
-      <span class="project-brand">${p.brand}</span>
-      <h3>${p.title}</h3>
-      <p>${p.summary}</p>
+      <div class="project-media">
+        ${cover(p, "project-cover")}
+        <div class="project-overlay" aria-hidden="true">
+          <span class="overlay-title">${p.brand}</span>
+          <span class="overlay-cta">View case study →</span>
+        </div>
+      </div>
     </article>
   `).join("");
 
@@ -90,7 +93,6 @@ function initWork() {
       <div class="modal-body">
         <span class="eyebrow">${p.brand}</span>
         <h2>${p.title}</h2>
-        ${p.media ? `<div class="media-gallery">${p.media.map(mediaItem).join("")}</div>` : ""}
         ${p.sections.map(s => `
           <h4>${s.label}</h4>
           <p>${s.text}</p>
@@ -99,6 +101,10 @@ function initWork() {
         ${p.results ? `
           <h4>${p.resultsLabel || "The Results"}</h4>
           <ul class="results">${p.results.map(r => `<li>${r}</li>`).join("")}</ul>
+        ` : ""}
+        ${p.media ? `
+          <h4>The Work</h4>
+          <div class="media-gallery">${p.media.map(mediaItem).join("")}</div>
         ` : ""}
       </div>`;
     lastFocus = document.activeElement;
