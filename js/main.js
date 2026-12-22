@@ -64,7 +64,7 @@ function initWork() {
          <video controls playsinline preload="none" poster="${m.poster}" src="${m.src}"></video>
          ${m.caption ? `<figcaption>${m.caption}</figcaption>` : ""}
        </figure>`
-    : `<figure class="media-item">
+    : `<figure class="media-item${m.vertical ? " vertical" : ""}">
          <a href="${m.src}" target="_blank" rel="noopener"><img src="${m.src}" alt="${m.alt || ""}" loading="lazy"></a>
          ${m.caption ? `<figcaption>${m.caption}</figcaption>` : ""}
        </figure>`;

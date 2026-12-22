@@ -11,7 +11,7 @@
 //           { label, text, note } — note is optional supporting detail
 // results:  optional list of results, shown as bullets
 // media:    optional campaign work shown in the panel:
-//           { type: "image", src, alt, caption } or
+//           { type: "image", src, alt, caption, vertical: true for 9:16 } or
 //           { type: "video", src, poster, caption, vertical: true for 9:16 } or
 //           { type: "grid", caption, images: [{ src, alt }, ...] } for a set of 9:16 stills
 // ============================================
@@ -133,6 +133,10 @@ window.PROJECTS = [
     title: "Yup, You Needed That.",
     summary: "Turning a “bathtime brand” into a simple, daily wellness ritual.",
     cover: "c6",
+    image: "images/dr-teals-rainforest.jpg",
+    media: [
+      { type: "image", src: "images/dr-teals-rainforest.jpg", alt: "Spray for rejuvenation. Concentrated magnesium blend. Yup, you needed that. Dr Teal’s Magnesium Spray", caption: "Meta social ad", vertical: true }
+    ],
     sections: [
       { label: "The Charge", text: "Transform Dr Teal’s from an aging “bathtime brand” into a simple, daily wellness ritual." },
       { label: "The Problem", text: "Stuck in the Tub. Most known for their epsom salts, Dr Teal’s was associated with bathtime and for most of us, the tub isn’t an essential part of daily wellness rituals." },
